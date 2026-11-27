@@ -15,7 +15,7 @@ FIELDS = (
     ("URL_SEND", "发送地址"),
     ("REPORT_PATH", "报表保存根目录"),
     ("LOCAL_IMAGES_DIR", "本地QQ图片目录（逗号分隔）"),
-    ("REPORT_PEOPLE_QQ", "维修人员 QQ"),
+    ("REPORT_PEOPLE_QQ", "维修人员 QQ（多个用逗号分隔）"),
     ("REPORT_GROUP", "维修群号"),
 )
 

@@ -15,18 +15,9 @@ _RESERVE_LOCK = threading.Lock()
 def apply_current_month(value: str | Path, now: datetime | None = None) -> Path:
     """
     把路径中的 YYYY-MM 替换为当前年月。
-
-    每月 1 号照片目录仍指向上个月（月初的报表通常是上月数据的延续）。
-    路径中没有年月时保持原样。
     """
     now = now or datetime.now()
-    if now.day == 1:
-        if now.month == 1:
-            year, month = now.year - 1, 12
-        else:
-            year, month = now.year, now.month - 1
-    else:
-        year, month = now.year, now.month
+    year, month = now.year, now.month
 
     return Path(_MONTH_PATTERN.sub(f"{year}-{month:02d}", str(value)))
 
